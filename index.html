@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kapiva Her — PCOS Reversal Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,600;1,9..40,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --white:       #FFFFFF;
+  --off-white:   #F5F5F0;
+  --card-bg:     #F7F7F2;
+  --hero-dark:   #1E1A0E;
+  --hero-dark2:  #252012;
+
+  --green-dark:  #3D5226;
+  --green-mid:   #4A6030;
+  --green-accent:#6B8C2A;
+  --green-light: #8FAF3A;
+  --green-pale:  #EBF0E0;
+
+  --text-dark:   #1A1A1A;
+  --text-body:   #3A3A3A;
+  --text-mid:    #555555;
+  --text-light:  #888888;
+  --text-xlight: #AAAAAA;
+
+  --border:      rgba(0,0,0,.07);
+  --border-card: rgba(0,0,0,.06);
+
+  --font: 'DM Sans', -apple-system, sans-serif;
+  --r:   12px;
+  --rl:  20px;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  max-width: 430px;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font-family: var(--font); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes tickerMove { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes pulseDot { 0%,100%{opacity:1} 50%{opacity:.3} }
+.rise{ animation: fadeUp .5s ease both; }
+.rise-1{animation-delay:.02s} .rise-2{animation-delay:.08s} .rise-3{animation-delay:.14s}
+.rise-4{animation-delay:.2s} .rise-5{animation-delay:.26s}
+
+/* ═══ TOP NAV / PROTO BADGE ═══ */
+.topbar{
+  position:sticky; top:0; z-index:100;
+  background:var(--white); border-bottom:1px solid var(--border);
+  padding:13px 20px; display:flex; align-items:center; justify-content:space-between;
+  max-width:430px; margin:0 auto;
+}
+.brand{ display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; letter-spacing:.3px; color:var(--text-dark); }
+.brand-box{ background:var(--text-dark); color:var(--white); font-size:12px; font-weight:800; letter-spacing:1.2px; padding:4px 9px; border-radius:5px; }
+.brand-her{ color:var(--green-accent); font-weight:700; }
+.proto-badge{ font-size:9px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 9px; border-radius:20px; color:#fff; }
+.topbar-meta{ font-size:11px; font-weight:600; color:var(--text-light); }
+
+/* ═══ PROGRESS (quiz) ═══ */
+.prog{ max-width:430px; margin:0 auto; padding:0 20px; display:none; }
+.prog.show{ display:block; padding-top:12px; }
+.prog-marks{ display:flex; gap:4px; margin-bottom:8px; }
+.mark{ flex:1; height:3px; border-radius:3px; background:var(--border); }
+.mark.done{ background:var(--green-light); }
+.mark.current{ background:var(--green-dark); }
+.mark.gap{ flex:0 0 8px; background:transparent; }
+.prog-lbl{ font-size:10.5px; color:var(--text-light); font-weight:600; }
+
+.shell{ max-width:430px; margin:0 auto; padding:32px 20px 100px; }
+
+/* ═══ HERO ═══ */
+.hero{
+  background: linear-gradient(175deg, var(--hero-dark) 0%, var(--hero-dark2) 100%);
+  padding: 40px 24px 40px; margin:0 -20px; position:relative; overflow:hidden;
+}
+.hero::before{
+  content:''; position:absolute; top:-60px; right:-60px; width:260px; height:260px; border-radius:50%;
+  background: radial-gradient(circle, rgba(107,140,42,.18) 0%, transparent 68%); pointer-events:none;
+}
+.hero-eyebrow{ font-size:10px; font-weight:700; letter-spacing:2.6px; text-transform:uppercase; color:var(--green-accent); margin-bottom:16px; position:relative; }
+.hero-h1{ font-size:36px; font-weight:800; line-height:1.08; color:var(--white); margin-bottom:14px; position:relative; }
+.hero-h1 .hl{ color:var(--green-light); font-style:italic; }
+.hero-sub{ font-size:14px; font-weight:400; line-height:1.65; color:rgba(255,255,255,.62); margin-bottom:24px; position:relative; max-width:38ch; }
+.hero-sub b{ color:rgba(255,255,255,.9); font-weight:600; }
+.hero-cta{
+  width:100%; background:var(--green-dark); color:var(--white); border:none;
+  padding:16px 22px; border-radius:50px; font-size:14.5px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;
+  transition:background .2s; position:relative;
+}
+.hero-cta:hover{ background:var(--green-mid); }
+.hero-stats{ display:flex; gap:0; border-top:1px solid rgba(255,255,255,.1); margin-top:26px; padding-top:20px; position:relative; }
+.hs-item{ flex:1; text-align:center; }
+.hs-item + .hs-item{ border-left:1px solid rgba(255,255,255,.1); }
+.hs-num{ font-size:20px; font-weight:800; color:var(--white); line-height:1; margin-bottom:4px; }
+.hs-lbl{ font-size:9.5px; color:rgba(255,255,255,.42); line-height:1.35; }
+
+/* ═══ SECTION COMMONS ═══ */
+.section{ padding:40px 0; }
+.section.alt{ background:var(--off-white); margin:0 -20px; padding:40px 20px; }
+.eyebrow{ font-size:10px; font-weight:700; letter-spacing:2.6px; text-transform:uppercase; color:var(--green-accent); margin-bottom:10px; }
+.s-h2{ font-size:27px; font-weight:800; line-height:1.14; color:var(--text-dark); margin-bottom:12px; }
+.s-h2 .hl{ color:var(--green-light); font-style:italic; }
+.s-p{ font-size:13.5px; font-weight:400; line-height:1.68; color:var(--text-mid); margin-bottom:8px; }
+
+/* ═══ TESTIMONIAL CARDS (horizontal scroll) ═══ */
+.testi-note{ font-size:10.5px; color:var(--text-light); font-style:italic; margin-bottom:16px; }
+.testi-scroll{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.testi-scroll::-webkit-scrollbar{ display:none; }
+.t-card{ flex:0 0 230px; scroll-snap-align:start; background:var(--card-bg); border:1px solid var(--border-card); border-radius:var(--rl); overflow:hidden; }
+.t-vid{ width:100%; aspect-ratio:3/4; background:#E8E0D0; display:flex; align-items:center; justify-content:center; position:relative; }
+.t-vid-play{ width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--text-dark); }
+.t-type-tag{ position:absolute; top:10px; left:10px; font-size:9px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; padding:4px 9px; border-radius:20px; color:#fff; }
+.t-card-body{ padding:14px; }
+.t-name{ font-size:14px; font-weight:800; color:var(--text-dark); }
+.t-quote{ font-size:12.5px; color:var(--text-body); line-height:1.6; font-style:italic; margin:8px 0 10px; }
+.t-result-tag{ display:inline-flex; align-items:center; gap:5px; background:var(--green-pale); border:1px solid rgba(107,140,42,.25); border-radius:20px; padding:5px 11px; font-size:10.5px; font-weight:700; color:var(--green-accent); }
+
+/* ═══ ENROLL-PATH (numbered steps: why-kapiva, how-it-works) ═══ */
+.ep-list{ margin-top:6px; position:relative; }
+.ep-step{ display:flex; gap:14px; margin-bottom:22px; }
+.ep-step:last-child{ margin-bottom:0; }
+.ep-num{
+  flex-shrink:0; width:32px; height:32px; border-radius:50%; background:var(--green-dark);
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--white);
+  border:3px solid var(--white); box-shadow:0 0 0 3px var(--green-pale);
+}
+.ep-body{ padding-top:3px; }
+.ep-title{ font-size:14.5px; font-weight:700; color:var(--text-dark); margin-bottom:3px; }
+.ep-desc{ font-size:12.5px; color:var(--text-mid); line-height:1.55; }
+
+/* ═══ ROOT CAUSE — dark card ═══ */
+.cause-card{ margin-top:6px; background:#1E1A0E; border-radius:var(--rl); padding:26px 18px; position:relative; overflow:hidden; }
+.cause-card::before{ content:''; position:absolute; top:-40px; right:-40px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle, rgba(107,140,42,.15) 0%, transparent 70%); }
+.cause-grid{ display:grid; grid-template-columns:1fr 1fr; gap:9px; position:relative; }
+.cause-tile{ background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:12px 10px; }
+.cause-tile-t{ font-size:11px; font-weight:700; color:rgba(143,175,58,.9); margin-bottom:3px; }
+.cause-tile-d{ font-size:10px; color:rgba(255,255,255,.35); line-height:1.5; }
+
+/* ═══ PROTOCOL CARD (kit / what's-included) ═══ */
+.protocol-card{ margin-top:8px; background:var(--white); border:1px solid var(--border-card); border-radius:var(--rl); overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,.06); }
+.proto-header{ background:var(--green-dark); padding:16px 18px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.proto-label{ font-size:9px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:4px; }
+.proto-name{ font-size:18px; font-weight:800; color:var(--white); line-height:1.15; }
+.proto-price-block{ text-align:right; flex-shrink:0; }
+.proto-price{ font-size:19px; font-weight:800; color:var(--white); line-height:1; }
+.proto-dur{ font-size:9.5px; color:rgba(255,255,255,.5); margin-top:2px; }
+.proto-items{ padding:18px; display:flex; flex-direction:column; gap:15px; }
+.proto-item{ display:flex; gap:12px; align-items:flex-start; }
+.proto-icon{ flex-shrink:0; width:34px; height:34px; border-radius:10px; background:var(--green-pale); border:1px solid rgba(107,140,42,.15); display:flex; align-items:center; justify-content:center; font-size:16px; }
+.proto-item-t{ font-size:13.5px; font-weight:700; color:var(--text-dark); margin-bottom:2px; }
+.proto-item-d{ font-size:12px; color:var(--text-mid); line-height:1.5; }
+
+/* ═══ TYPE CARDS (cohort teaser) ═══ */
+.type-card{ background:var(--card-bg); border:1px solid var(--border-card); border-radius:var(--r); padding:14px 16px; margin-bottom:9px; border-left:3px solid var(--green-accent); }
+.type-card .tn{ font-size:14.5px; font-weight:800; color:var(--text-dark); margin-bottom:2px; }
+.type-card .td{ font-size:12px; line-height:1.5; color:var(--text-mid); }
+
+/* ═══ WHO IT'S FOR — checklist ═══ */
+.who-list{ margin-top:16px; }
+.who-row{ display:flex; align-items:center; gap:11px; padding:10px 0; border-bottom:1px solid var(--border); }
+.who-row:last-child{ border-bottom:none; }
+.who-check{ flex-shrink:0; width:22px; height:22px; border-radius:50%; background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--green-accent); font-weight:800; }
+.who-text{ font-size:13px; font-weight:500; color:var(--text-body); line-height:1.4; }
+.who-note{ margin-top:16px; padding:13px 15px; background:var(--card-bg); border:1px solid var(--border-card); border-radius:var(--r); font-size:12px; color:var(--text-mid); line-height:1.55; }
+.who-note b{ color:var(--text-dark); }
+
+/* ═══ STATS (dark section) ═══ */
+.stats-section{ padding:44px 20px; background:#1E1A0E; margin:0 -20px; position:relative; overflow:hidden; }
+.stats-section .eyebrow{ color:var(--green-accent); }
+.stats-h{ font-size:24px; font-weight:800; color:var(--white); line-height:1.14; margin-bottom:20px; }
+.stats-h .hl{ color:var(--green-light); font-style:italic; }
+.stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.stat-tile{ background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:16px 12px; }
+.stat-num{ font-size:26px; font-weight:800; color:var(--green-light); line-height:1; margin-bottom:5px; }
+.stat-lbl{ font-size:10.5px; color:rgba(255,255,255,.38); line-height:1.4; }
+
+/* ═══ DOCTOR CARD / CHIP ═══ */
+.doctor-card{ background:var(--white); border:1px solid var(--border-card); border-radius:var(--rl); overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.05); margin-top:6px; }
+.doctor-card-bar{ background:var(--green-dark); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; }
+.dcb-title{ font-size:9.5px; font-weight:700; letter-spacing:1.4px; color:rgba(255,255,255,.65); }
+.dcb-live{ display:flex; align-items:center; gap:5px; font-size:9.5px; color:rgba(255,255,255,.45); }
+.live-dot{ width:6px; height:6px; border-radius:50%; background:#72C472; animation:pulseDot 2s infinite; }
+.doctor-card-body{ padding:16px; }
+.doc-row{ display:flex; gap:12px; align-items:center; }
+.doc-av{ width:50px; height:50px; flex-shrink:0; border-radius:13px; background:linear-gradient(135deg,#C5D9A0,#7A9A4A); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#fff; }
+.doc-name{ font-size:15.5px; font-weight:800; color:var(--text-dark); margin-bottom:1px; }
+.doc-cert{ font-size:11px; font-weight:600; color:var(--green-accent); margin-bottom:4px; }
+.doc-desc{ font-size:12px; color:var(--text-mid); line-height:1.5; margin-top:6px; }
+
+.doc-chip{ margin-top:14px; background:var(--card-bg); border:1px solid var(--border-card); border-radius:var(--r); padding:13px 15px; display:flex; align-items:center; gap:11px; }
+.doc-chip-av{ width:42px; height:42px; border-radius:11px; flex-shrink:0; background:linear-gradient(135deg,#C5D9A0,#7A9A4A); display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; color:#fff; }
+.doc-chip-name{ font-size:13.5px; font-weight:700; color:var(--text-dark); }
+.doc-chip-cert{ font-size:10.5px; color:var(--green-accent); font-weight:600; }
+.doc-chip-desc{ font-size:11px; color:var(--text-mid); margin-top:3px; line-height:1.4; }
+.doc-chip-btn{ margin-left:auto; flex-shrink:0; background:transparent; color:var(--text-mid); border:1.5px solid var(--border); padding:8px 13px; border-radius:50px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.doc-chip-btn:hover{ border-color:var(--green-accent); color:var(--green-accent); }
+
+/* ═══ FAQ ═══ */
+.faq-list{ margin-top:6px; display:flex; flex-direction:column; gap:8px; }
+.faq-item{ background:var(--white); border:1px solid var(--border-card); border-radius:var(--r); overflow:hidden; transition:border-color .2s; }
+.faq-item.open{ border-color:rgba(107,140,42,.3); }
+.faq-q{ padding:15px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:12px; font-size:13px; font-weight:600; color:var(--text-dark); line-height:1.4; }
+.faq-tog{ flex-shrink:0; width:24px; height:24px; border:1.5px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--text-mid); font-weight:300; transition:all .25s; }
+.faq-item.open .faq-tog{ background:var(--green-dark); border-color:var(--green-dark); color:var(--white); transform:rotate(45deg); }
+.faq-a{ max-height:0; overflow:hidden; padding:0 16px; font-size:12.5px; color:var(--text-mid); line-height:1.65; transition:max-height .38s ease, padding .3s ease; }
+.faq-item.open .faq-a{ max-height:300px; padding:0 16px 15px; }
+
+/* ═══ FINAL CTA ═══ */
+.final-cta{ text-align:center; padding:48px 0 10px; }
+
+/* ═══ ASSESSMENT NAV ═══ */
+.chap-nav{ position:sticky; top:49px; z-index:40; background:var(--white); border-bottom:1px solid var(--border-card); display:flex; gap:4px; padding:8px 0 8px; margin:0 -20px 4px; padding-left:20px; padding-right:20px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.chap-nav::-webkit-scrollbar{ display:none; }
+.chap-tab{ flex:1 1 auto; justify-content:center; border:1px solid var(--border-card); background:var(--white); border-radius:999px; padding:7px 13px; font-family:inherit; font-size:12px; font-weight:700; color:var(--text-mid); cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:6px; transition:.15s; }
+.chap-tab:hover{ border-color:var(--green-mid); }
+.chap-tab.active{ background:var(--green-dark); border-color:var(--green-dark); color:#fff; }
+.chap-tab.done{ border-color:var(--green-mid); color:var(--green-dark); }
+.chap-tab .cdot{ width:6px; height:6px; border-radius:50%; background:var(--border-card); }
+.chap-tab.done .cdot{ background:var(--green-mid); }
+.chap-tab.active .cdot{ background:#fff; }
+.as-head{ padding:18px 0 6px; }
+.as-count{ font-size:12px; font-weight:700; color:var(--green-mid); letter-spacing:.06em; text-transform:uppercase; }
+.as-bar{ height:4px; border-radius:2px; background:var(--border-card); margin-top:8px; overflow:hidden; }
+.as-bar-fill{ height:100%; background:var(--green-mid); border-radius:2px; transition:width .3s ease; }
+.chap-block{ padding-top:22px; scroll-margin-top:112px; }
+.q-card.unanswered{ border-color:#C2593B; box-shadow:0 0 0 2px rgba(194,89,59,.10); }
+.q-flag{ display:none; font-size:12px; color:#C2593B; font-weight:700; margin-top:10px; }
+.q-card.unanswered .q-flag{ display:block; }
+.as-submit-wrap{ padding:26px 0 8px; }
+.as-note{ font-size:12.5px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.5; }
+
+/* ═══ INTRO SCREEN ═══ */
+.intro-eyebrow{ font-size:10px; font-weight:700; letter-spacing:2.6px; text-transform:uppercase; color:var(--green-accent); margin-bottom:16px; }
+.intro-h1{ font-size:34px; font-weight:800; line-height:1.1; color:var(--text-dark); margin-bottom:16px; }
+.intro-h1 .hl{ color:var(--green-light); font-style:italic; }
+.intro-sub{ font-size:13.5px; line-height:1.65; color:var(--text-mid); margin-bottom:22px; }
+.intro-sub b{ color:var(--green-accent); font-weight:700; }
+.facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:22px; }
+.fact{ background:var(--card-bg); border:1px solid var(--border-card); border-radius:var(--r); padding:14px 6px; text-align:center; }
+.fact-num{ font-size:22px; font-weight:800; color:var(--green-accent); }
+.fact-lbl{ font-size:9px; color:var(--text-light); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+.disclaimer{ font-size:12px; line-height:1.6; color:var(--text-mid); background:var(--green-pale); border-left:3px solid var(--green-accent); border-radius:0 var(--r) var(--r) 0; padding:14px 16px; margin-bottom:22px; }
+.disclaimer strong{ color:var(--text-dark); }
+
+/* ═══ BUTTONS ═══ */
+.btn-primary{
+  width:100%; background:var(--green-dark); color:var(--white); border:none;
+  padding:16px; border-radius:50px; font-size:14.5px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; transition:background .2s;
+}
+.btn-primary:hover{ background:var(--green-mid); }
+.btn-primary:disabled{ opacity:.4; cursor:not-allowed; }
+.btn-ghost{ background:transparent; border:none; color:var(--text-mid); font-size:13px; font-weight:600; cursor:pointer; padding:10px 0; }
+.btn-restart{ display:block; margin:26px auto 0; background:transparent; border:none; color:var(--text-light); font-size:12px; text-decoration:underline; cursor:pointer; }
+
+/* ═══ QUIZ QUESTION CARD ═══ */
+.q-card{ background:var(--card-bg); border:1px solid var(--border-card); border-radius:var(--rl); padding:20px; margin-bottom:20px; }
+.q-meta{ display:flex; justify-content:space-between; margin-bottom:12px; }
+.q-num{ font-size:10.5px; font-weight:700; color:var(--green-accent); letter-spacing:.05em; }
+.q-type{ font-size:10.5px; color:var(--text-light); }
+.q-text{ font-size:18px; font-weight:800; color:var(--text-dark); line-height:1.3; margin-bottom:6px; }
+.q-hint{ font-size:12px; color:var(--text-light); margin-bottom:16px; }
+.opts{ display:flex; flex-direction:column; gap:9px; }
+.opt{
+  display:flex; align-items:center; gap:12px; text-align:left;
+  background:var(--white); border:1.5px solid var(--border); border-radius:var(--r);
+  padding:13px 14px; cursor:pointer; transition:all .15s; font-size:13px; color:var(--text-body); font-family:var(--font);
+}
+.opt:hover{ border-color:rgba(107,140,42,.4); }
+.opt.sel{ background:var(--green-pale); border-color:var(--green-dark); color:var(--text-dark); font-weight:600; }
+.opt-mark{ flex-shrink:0; width:18px; height:18px; border-radius:50%; border:1.5px solid var(--border); }
+.opt-mark.square{ border-radius:5px; }
+.opt.sel .opt-mark{ background:var(--green-dark); border-color:var(--green-dark); position:relative; }
+.opt.sel .opt-mark::after{ content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:11px; color:#fff; }
+.opt-text{ flex:1; line-height:1.4; }
+.nav-row{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.nav-row .btn-primary{ width:auto; flex:1; }
+
+.sec-intro{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.sec-intro .num{ font-size:11px; font-weight:800; color:var(--green-accent); }
+.sec-intro .lbl{ font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-light); white-space:nowrap; }
+.sec-intro .line{ flex:1; height:1px; background:var(--border); }
+
+/* ═══ LOADING / EVALUATING ═══ */
+.load-wrap{ min-height:55vh; display:flex; flex-direction:column; justify-content:center; gap:20px; }
+.load-eyebrow{ font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:var(--text-light); margin-bottom:6px; }
+.load-step{ display:flex; align-items:center; gap:13px; font-size:16px; font-weight:700; color:var(--text-xlight); transition:color .4s ease; }
+.load-step.active{ color:var(--text-dark); }
+.load-step.done{ color:var(--text-mid); }
+.load-mark{ width:22px; height:22px; flex:none; border-radius:50%; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:11px; transition:all .4s ease; }
+.load-step.active .load-mark{ border-color:var(--green-accent); }
+.load-step.active .load-mark::after{ content:''; width:8px; height:8px; border-radius:50%; background:var(--green-accent); animation:pulseDot 1s ease-in-out infinite; }
+.load-step.done .load-mark{ background:var(--green-light); border-color:var(--green-light); color:#fff; }
+
+/* ═══ RESULT HERO ═══ */
+.res-hero{ background:linear-gradient(175deg, var(--hero-dark) 0%, var(--hero-dark2) 100%); margin:0 -20px; padding:34px 24px 30px; position:relative; overflow:hidden; }
+.res-hero::before{ content:''; position:absolute; top:-50px; right:-50px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(107,140,42,.18) 0%, transparent 68%); }
+.res-eyebrow{ font-size:10px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--green-accent); margin-bottom:12px; position:relative; }
+.res-name{ font-size:30px; font-weight:800; line-height:1.1; color:var(--white); margin-bottom:6px; position:relative; }
+.res-name .it{ font-style:italic; color:var(--green-light); }
+.res-tagline{ font-size:13.5px; color:rgba(255,255,255,.55); position:relative; }
+.res-desc-hero{ font-size:12.5px; line-height:1.6; color:rgba(255,255,255,.75); margin-top:12px; max-width:36ch; position:relative; }
+.res-body{ padding-top:26px; }
+
+/* ═══ SYMPTOM → SOLUTION PAIRS ═══ */
+.pair-row{ padding:9px 0; border-bottom:1px solid var(--border); }
+.pair-row:last-child{ border-bottom:none; }
+.pair-symptom{ display:flex; gap:8px; align-items:flex-start; font-size:12px; color:var(--text-mid); line-height:1.4; margin-bottom:2px; }
+.pair-symptom .dot{ flex:none; width:5px; height:5px; border-radius:50%; background:var(--text-light); margin-top:5px; }
+.pair-arrow-wrap{ padding-left:13px; margin:0 0 2px; color:var(--text-light); font-size:11px; line-height:1.2; }
+.pair-solution{ display:flex; gap:8px; align-items:flex-start; background:var(--green-pale); border-radius:8px; padding:9px 11px; margin-left:13px; }
+.pair-solution .mark{ flex:none; width:5px; height:5px; border-radius:50%; background:var(--green-accent); margin-top:5px; }
+.pair-solution .n{ font-weight:700; font-size:12.5px; color:var(--text-dark); margin-bottom:1px; }
+.pair-solution .b{ font-size:11.5px; color:var(--text-mid); line-height:1.4; }
+
+/* ═══ DETAILS CAPTURE FORM ═══ */
+.form-field{ margin-bottom:15px; }
+.form-label{ font-size:11px; font-weight:700; color:var(--text-mid); margin-bottom:6px; display:block; }
+.form-input{ width:100%; padding:13px 14px; border-radius:var(--r); border:1.5px solid var(--border); background:#fff; font-size:14px; color:var(--text-dark); }
+.form-input:focus{ outline:none; border-color:var(--green-accent); }
+.form-input.err{ border-color:#B4453A; }
+.form-err-msg{ font-size:11px; color:#B4453A; margin-top:5px; display:none; }
+.form-field.has-err .form-err-msg{ display:block; }
+
+@media(max-width:380px){
+  .hero-h1{ font-size:31px; }
+  .s-h2{ font-size:24px; }
+  .q-text{ font-size:16px; }
+}
+
+/* ═══════════════ REVIEW SHELL (wireframe navigator) ═══════════════ */
+body.rv{ background:#EDEBE4; max-width:none; margin:0; overflow-x:auto; }
+.rv-phone .topbar, .rv-phone .prog, .rv-phone .shell{ max-width:none; margin-left:0; margin-right:0; }
+.rv-phone .topbar{ position:sticky; top:0; }
+.rv-top{ background:#fff; border-bottom:1px solid #CFCCC2; padding:14px 22px; position:sticky; top:0; z-index:200; }
+.rv-top h1{ font-size:15px; font-weight:800; color:#1E1A0E; letter-spacing:-.2px; }
+.rv-top p{ font-size:11.5px; color:#7A7870; margin-top:3px; }
+.rv-flow{ display:flex; align-items:center; gap:5px; padding:9px 22px; background:#fff; border-bottom:1px solid #CFCCC2; font-size:10px; color:#7A7870; overflow-x:auto; position:sticky; top:57px; z-index:190; }
+.rv-flow::-webkit-scrollbar{ display:none; }
+.rv-flow .st{ white-space:nowrap; padding:3px 9px; border-radius:11px; background:#F1EFE8; }
+.rv-flow .st.cur{ background:#3D5226; color:#fff; font-weight:700; }
+.rv-flow .st.br{ background:#F7F1E4; color:#8A6A22; }
+.rv-flow .st.br.cur{ background:#8A6A22; color:#fff; }
+.rv-flow .ar{ color:#B4B2A9; }
+.rv-nav{ display:flex; gap:6px; flex-wrap:wrap; padding:12px 22px; background:#fff; border-bottom:1px solid #CFCCC2; }
+.rv-nav button{ border:1px solid #B4B2A9; background:#F7F6F2; color:#4A4840; font-family:inherit; font-size:11px; font-weight:700; padding:6px 13px; border-radius:16px; cursor:pointer; white-space:nowrap; transition:.15s; }
+.rv-nav button:hover{ border-color:#6B8C2A; }
+.rv-nav button.active{ background:#3D5226; color:#fff; border-color:#3D5226; }
+.rv-nav button.br{ border-style:dashed; border-color:#B08A2E; color:#8A6A22; }
+.rv-nav button.br.active{ background:#8A6A22; border-color:#8A6A22; color:#fff; }
+.rv-main{ display:flex; justify-content:center; padding:26px 22px 70px; margin:0 auto; }
+.rv-phone{ width:430px; flex:0 0 430px; height:748px; overflow-y:auto; overflow-x:hidden; background:#fff; border:1px solid #C6C3B8; border-radius:20px; box-shadow:0 6px 26px rgba(0,0,0,.10); position:relative; }
+.rv-phone::-webkit-scrollbar{ width:0; }
+.rv-stub{ padding:40px 24px; text-align:center; }
+.rv-stub .rv-stub-ic{ width:46px; height:46px; border-radius:50%; background:#F1EFE8; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:19px; color:#7A7870; }
+.rv-stub h4{ font-size:16px; font-weight:800; color:#1E1A0E; margin-bottom:7px; }
+.rv-stub p{ font-size:12.5px; line-height:1.6; color:#7A7870; }
+.rv-stub .rv-stub-card{ border:1.5px dashed #C6C3B8; border-radius:12px; padding:16px; margin-top:18px; text-align:left; background:#FAFAF7; }
+.rv-stub .rv-stub-card div{ font-size:12px; color:#4A4840; line-height:1.7; }
+@media (max-width:520px){ .rv-main{ padding:14px 0 40px; } .rv-phone{ width:100%; flex-basis:auto; border-radius:0; border-left:none; border-right:none; } }
+
+</style>
+</head>
+<body class="rv">
+
+<div class="rv-top">
+  <h1>PMOSolve — Quiz-led Assessment Funnel · Hi-fidelity wireframe</h1>
+  <p>Landing → Lead capture → Assessment → Evaluating → Result → Checkout. Kapiva Her live design system — screens are interactive.</p>
+</div>
+
+<div class="rv-flow" id="rv-flow"></div>
+<div class="rv-nav" id="rv-nav"></div>
+
+<div class="rv-main">
+  <div class="rv-phone" id="rv-phone">
+    <div class="topbar">
+      <div class="brand"><span class="brand-box">KAPIVA</span><span class="brand-her">Her</span></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="proto-badge" id="proto-badge">Hi-Fi</div>
+        <div class="topbar-meta" id="topbar-meta">PCOS Reversal Program</div>
+      </div>
+    </div>
+    <div class="prog" id="prog">
+      <div class="prog-marks" id="prog-marks"></div>
+      <div class="prog-lbl" id="prog-lbl">Question one</div>
+    </div>
+    <div class="shell" id="app"></div>
+  </div>
+</div>
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   OPTION A — MERGED
+   Scoring engine (COHORTS, classify(), K/P/V/INF thresholds) is UNCHANGED
+   from the uploaded v4 logic. New questions (diagnosis status, motivation,
+   lab signals) carry sc:{} — they never touch the dosha score. They only
+   set severity flags used for result-page routing (buy-now vs book-a-call).
+═════════════════════════════════════════════════════════════════════ */
+const SECTIONS = ["Your Story", "Mind & Body", "Gynaec Health", "Your Signals"];
+const SECTIONS_SHORT = ["Your story", "Body", "Cycle", "Signals"];
+
+const QS = [
+  /* ── CHAPTER 1 — YOUR STORY (non-scoring) ── */
+  {
+    num:1, chapter:0, nonScoring:true, tag:"diagnosis",
+    text:"Which of these best describes where you are right now?",
+    hint:"Pick one",
+    type:"single",
+    opts:[
+      { l:"A", text:"I've been diagnosed with PCOS/PMOS",                    sc:{} },
+      { l:"B", text:"I was tested and it came back negative",                sc:{} },
+      { l:"C", text:"I'm not sure, but I have symptoms that worry me",       sc:{} },
+    ]
+  },
+  {
+    num:2, chapter:0, nonScoring:true, tag:"motivation",
+    text:"What brought you here today?",
+    hint:"Select all that apply",
+    type:"multi",
+    opts:[
+      { l:"A", text:"I'm trying to conceive",                        sc:{} },
+      { l:"B", text:"I want more regular periods",                   sc:{} },
+      { l:"C", text:"I want to manage my weight",                    sc:{} },
+      { l:"D", text:"I want clearer skin, less acne or hair fall",   sc:{} },
+      { l:"E", text:"I want steadier energy and mood",                sc:{} },
+    ]
+  },
+  /* ── CHAPTER 2 — MIND & BODY (unchanged from v4, verbatim scoring) ── */
+  {
+    num:3, chapter:1,
+    text:"How would you describe your body frame?",
+    hint:"Pick one",
+    type:"single",
+    opts:[
+      { l:"A", text:"Obese",                  sc:{K:3} },
+      { l:"B", text:"Overweight",             sc:{K:1,P:2} },
+      { l:"C", text:"Normal body weight",     sc:{B:1} },
+      { l:"D", text:"Underweight",            sc:{V:3} },
+    ]
+  },
+  {
+    num:4, chapter:1,
+    text:"Which best describes your energy levels through the day?",
+    hint:"Pick one",
+    type:"single",
+    opts:[
+      { l:"A", text:"I feel energetic through the day",                  sc:{B:2} },
+      { l:"B", text:"I often feel tired by afternoons and evenings",     sc:{K:1,P:2} },
+      { l:"C", text:"My energy drops randomly",                          sc:{V:2} },
+      { l:"D", text:"I usually feel lazy, drained and low on energy",    sc:{K:3,P:1} },
+    ]
+  },
+  {
+    num:5, chapter:1,
+    text:"Which best describes your usual state of mind?",
+    hint:"Pick one",
+    type:"single",
+    opts:[
+      { l:"A", text:"Calm and composed",                  sc:{K:2,B:1} },
+      { l:"B", text:"Lethargic and foggy",                sc:{K:2,P:1} },
+      { l:"C", text:"Anxious and stressed",               sc:{V:2,P:1} },
+      { l:"D", text:"Irritable and easily frustrated",    sc:{P:3} },
+    ]
+  },
+  {
+    num:6, chapter:1,
+    text:"In day-to-day life, how is your digestion?",
+    hint:"Select all that apply",
+    type:"multi",
+    opts:[
+      { l:"A", text:"Bloating, gas or flatulence",        sc:{V:2,K:1,INF:1} },
+      { l:"B", text:"Irregular bowels",                   sc:{P:2,V:1,INF:2} },
+      { l:"C", text:"Chronic constipation",               sc:{V:3} },
+      { l:"D", text:"I generally have good digestion",    sc:{B:3} },
+    ]
+  },
+  /* ── CHAPTER 3 — GYNAEC HEALTH (unchanged from v4, verbatim scoring) ── */
+  {
+    num:7, chapter:2, tag:"cycle",
+    text:"How often do you get your periods?",
+    hint:"Pick one",
+    type:"single",
+    opts:[
+      { l:"A", text:"Regular — I get my period every 28 to 34 days",                       sc:{B:3} },
+      { l:"B", text:"Frequent — I get my period every 20 days or less",                    sc:{P:3} },
+      { l:"C", text:"Delayed but consistent — I get my period every 35 days or longer",    sc:{K:3} },
+      { l:"D", text:"Absent — I go 2 or more months without a period",                     sc:{V:2,K:2}, severe:true },
+      { l:"E", text:"Unpredictable & irregular — varies widely each month",                sc:{V:3}, severe:true },
+    ]
+  },
+  {
+    num:8, chapter:2, tag:"flow",
+    text:"How would you describe your menstrual bleeding?",
+    hint:"Pick one",
+    type:"single",
+    opts:[
+      { l:"A", text:"Light and scanty bleeding",                                       sc:{V:3} },
+      { l:"B", text:"Normal flow — I change my pad or tampon every 3 to 4 hours",      sc:{B:3} },
+      { l:"C", text:"Very heavy bleeding — without notable clots",                     sc:{P:3} },
+      { l:"D", text:"Clots in my flow but flow is normal",                             sc:{K:3} },
+      { l:"E", text:"Both heavy bleeding AND clots together",                          sc:{P:2,K:2}, severe:true },
+    ]
+  },
+  {
+    num:9, chapter:2, tag:"pain",
+    text:"What kind of pain do you experience during your period?",
+    hint:"Select all that apply",
+    type:"multi",
+    opts:[
+      { l:"A", text:"Minimal — only on day 1, bearable and manageable",                    sc:{K:1,B:1} },
+      { l:"B", text:"Constant dull, throbbing pain in the lower abdomen",                  sc:{K:2} },
+      { l:"C", text:"Pain radiating — lower back, legs and abdomen all affected together", sc:{V:3} },
+      { l:"D", text:"Severe cramps that disrupt my daily life",                            sc:{P:2,V:2}, severe:true },
+    ]
+  },
+  /* ── CHAPTER 4 — YOUR SIGNALS (non-scoring, optional) ── */
+  {
+    num:10, chapter:3, nonScoring:true, tag:"labs", last:true,
+    text:"If you've had any lab tests done, what did they show?",
+    hint:"Select all that apply — skip if you're not sure, it won't affect your result",
+    type:"multi",
+    opts:[
+      { l:"A", text:"Increased FSH:LH ratio",                             sc:{}, hardMarker:true },
+      { l:"B", text:"Increased AMH",                                       sc:{}, hardMarker:true },
+      { l:"C", text:"Increased DHEA",                                      sc:{}, hardMarker:true },
+      { l:"D", text:"Cysts on ovaries (confirmed by ultrasound)",         sc:{}, hardMarker:true },
+      { l:"E", text:"Increased endometrial thickness",                    sc:{}, hardMarker:true },
+      { l:"F", text:"I haven't had these tests done",                     sc:{}, exclusive:true },
+    ]
+  },
+];
+
+/* ════════════════════════════════════════════════════════════════════
+   3 COHORTS — logic preserved verbatim from v3/v4. NOT MODIFIED.
+═════════════════════════════════════════════════════════════════════ */
+const COHORTS = [
+  {
+    id:"fullspectrum", name:"Full Spectrum", nameIt:"PCOS",
+    tagline:"Across the reproductive and stress axis", bg:"#5A4A7C",
+    short:"Irregular or missing cycles, anxiety, and energy that swings — stress and the adrenal system are the common thread.",
+    pairs:[
+      { symptom:"Cycles that go missing or swing unpredictably, more stress-driven than metabolic", n:"Shatavari &amp; Ashwagandha formula", b:"calms the adrenal-stress axis that's driving the irregularity" },
+      { symptom:"Anxiety or restlessness running underneath a lean-to-normal frame", n:"Sleep &amp; nervous-system routine", b:"this pattern responds more to rhythm and rest than restriction" },
+      { symptom:"Energy that spikes and crashes, digestion prone to bloating or constipation", n:"Cycle-regulation diet plan", b:"built to support ovulation, not just weight" }
+    ],
+    kit:{ name:"Calm Cycle Kit", price:"₹2,999", duration:"100-day protocol" },
+    rule: s => {
+      const vDom = s.V >= 7;
+      const vp   = s.V >= 5 && s.P >= 5 && s.K < 9;
+      const kLow = s.K < 10;
+      return (vDom || vp) && kLow;
+    }
+  },
+  {
+    id:"inflammatory", name:"Inflammatory", nameIt:"PCOS",
+    tagline:"Driven by chronic inflammation", bg:"#B45036",
+    short:"Acne, facial hair, or hair thinning from androgen activity, often with gut symptoms and fatigue alongside.",
+    pairs:[
+      { symptom:"Acne, facial hair, or hair thinning driven by androgen activity", n:"Turmeric, Manjistha &amp; Neem formula", b:"targets the inflammatory driver behind it" },
+      { symptom:"Digestion leaning toward irregular bowels or heat-related discomfort", n:"Gut-and-skin support plan", b:"calms inflammation from the inside, not just topically" },
+      { symptom:"Skin and gut symptoms that flare together, even when cycles look normal", n:"Weekly flare-tracking guide", b:"so you can see what's actually triggering it" }
+    ],
+    kit:{ name:"Clear Balance Kit", price:"₹2,999", duration:"100-day protocol" },
+    rule: s => {
+      const pDom = s.P >= 9 && s.P > s.K && s.P > s.V;
+      const infF = (s.INF||0) >= 3;
+      const pInf = s.P >= 7 && (s.INF||0) >= 2 && s.K < 10;
+      return pDom || infF || pInf;
+    }
+  },
+  {
+    id:"metabolic", name:"Metabolic", nameIt:"PCOS",
+    tagline:"Anchored in metabolic dysfunction", bg:"#2D5A3A",
+    short:"Central weight gain, delayed or suppressed cycles, and low energy — insulin resistance is the root driver.",
+    pairs:[
+      { symptom:"Central weight gain that diet alone hasn't shifted", n:"Methi &amp; Guggul formula", b:"supports insulin sensitivity, the root driver here" },
+      { symptom:"Delayed or infrequent cycles, low energy especially by afternoon", n:"Weight-and-energy diet plan", b:"built around blood-sugar stability, not calorie counting" },
+      { symptom:"Sugar cravings and a slow-feeling metabolism", n:"30/60/90-day progress tracker", b:"so you can see cycle, weight and energy shift" }
+    ],
+    kit:{ name:"Metabolic Reset Kit", price:"₹2,999", duration:"100-day protocol" },
+    rule: s => {
+      const kDom = s.K >= 10 && s.K > s.V && s.K > s.P;
+      const kStr = s.K >= 8  && s.K > s.V + 2 && s.K > s.P + 2;
+      return kDom || kStr;
+    }
+  },
+];
+
+/* ════════════════════════════════════════════════════════════════════
+   STATE
+═════════════════════════════════════════════════════════════════════ */
+const ST = { screen:"landing", page:0, ans:{}, sc:{K:0,P:0,V:0,B:0,INF:0}, details:{name:"",phone:"",email:""} };
+
+function add(sc){ Object.entries(sc).forEach(([k,v])=>{ ST.sc[k]=(ST.sc[k]||0)+v; }); }
+function sub(sc){ Object.entries(sc).forEach(([k,v])=>{ ST.sc[k]=Math.max(0,(ST.sc[k]||0)-v); }); }
+
+function classify(){
+  const s=ST.sc;
+  if(s.K>=12 && s.K>s.V*1.4 && s.K>s.P) return COHORTS[2];
+  const fs=COHORTS[0].rule(s);
+  const inf=COHORTS[1].rule(s);
+  const met=COHORTS[2].rule(s);
+  if(fs) return COHORTS[0];
+  if(met) return COHORTS[2];
+  if(inf) return COHORTS[1];
+  if(s.K>=s.P && s.K>=s.V) return COHORTS[2];
+  if(s.V>=s.P) return COHORTS[0];
+  return COHORTS[1];
+}
+
+/* ── SEVERITY (non-scoring, routes buy-now vs book-a-call) ── */
+function computeSeverity(){
+  let flags = 0;
+  const diagAns = ST.ans[0] ? ST.ans[0][0] : null;
+  const ambiguous = diagAns === 1 || diagAns === 2; // tested negative or unsure
+  if(ambiguous) flags++;
+
+  const labSel = ST.ans[9] || [];
+  const hardMarker = labSel.some(i => QS[9].opts[i].hardMarker);
+  if(hardMarker) flags++;
+
+  let severeCount = 0;
+  [6,7,8].forEach(qi=>{
+    const sel = ST.ans[qi] || [];
+    if(sel.some(i => QS[qi].opts[i].severe)) severeCount++;
+  });
+  if(severeCount >= 1) flags++;
+
+  if(ambiguous || hardMarker || severeCount >= 2) return "high";
+  if(flags >= 1) return "moderate";
+  return "low";
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   RENDER
+═════════════════════════════════════════════════════════════════════ */
+const app      = document.getElementById("app");
+const progEl   = document.getElementById("prog");
+const progMks  = document.getElementById("prog-marks");
+const progLbl  = document.getElementById("prog-lbl");
+const topMeta  = document.getElementById("topbar-meta");
+const badge    = document.getElementById("proto-badge");
+badge.textContent = "Hi-Fi · Kapiva Her";
+badge.style.background = "#3D5226";
+
+const WORD_NUMS = ["one","two","three","four","five","six","seven","eight","nine","ten"];
+const CHAPTER_START = {0:0, 1:2, 2:6, 3:9}; // page index -> chapter starts here
+const GAP_AFTER = [1,5,8]; // insert a visual gap after these page indices
+
+function buildMarks(currentIdx){
+  let html='';
+  for(let i=0;i<QS.length;i++){
+    let cls='mark';
+    if(i<currentIdx) cls+=' done';
+    else if(i===currentIdx) cls+=' current';
+    html += `<div class="${cls}"></div>`;
+    if(GAP_AFTER.includes(i)) html += `<div class="mark gap"></div>`;
+  }
+  return html;
+}
+
+function render(){
+  if(ST.screen==="landing")      renderLanding();
+  else if(ST.screen==="quiz")    renderQuiz();
+  else if(ST.screen==="details") renderDetails();
+  else if(ST.screen==="loading") renderLoading();
+  else                           renderResult();
+}
+
+/* ─── LANDING PAGE ─── */
+function renderLanding(){
+  progEl.classList.remove("show");
+  topMeta.textContent = "PCOS Reversal Program";
+  app.innerHTML = `
+    <div class="hero">
+      <div class="hero-eyebrow">9 in 10 women don't know their PCOS type</div>
+      <h1 class="hero-h1">Which one<br>is <span class="hl">yours?</span></h1>
+      <p class="hero-sub">Most treatment fails because it never identifies the pattern behind your PCOS. Take the free assessment, find your type, and start the <b>PCOS Reversal Program</b> built for it.</p>
+      <button class="hero-cta" onclick="startQuiz()">Find your PCOS type →</button>
+      <div class="hero-stats">
+        <div class="hs-item"><div class="hs-num">82%</div><div class="hs-lbl">Success rate</div></div>
+        <div class="hs-item"><div class="hs-num">13,000+</div><div class="hs-lbl">Women helped</div></div>
+        <div class="hs-item"><div class="hs-num">Doctor</div><div class="hs-lbl">Reviewed protocols</div></div>
+      </div>
+    </div>
+
+    <div class="section alt">
+      <div class="eyebrow">Real results, real types</div>
+      <div class="testi-note">(placeholder testimonials &amp; video — pending real customer stories) · swipe for more →</div>
+      <div class="testi-scroll">
+        <div class="t-card">
+          <div class="t-vid"><div class="t-type-tag" style="background:#5A4A7C;">Full Spectrum</div><div class="t-vid-play">▶</div></div>
+          <div class="t-card-body">
+            <div class="t-name">Priya, 28</div>
+            <div class="t-quote">"Nothing stuck until I found out stress was driving mine, not just my weight."</div>
+            <div class="t-result-tag">✓ Cycle regular in 6 weeks</div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-vid"><div class="t-type-tag" style="background:#B4453A;">Inflammatory</div><div class="t-vid-play">▶</div></div>
+          <div class="t-card-body">
+            <div class="t-name">Ananya, 24</div>
+            <div class="t-quote">"Once I knew it was the inflammatory type, the right herbs actually worked."</div>
+            <div class="t-result-tag">✓ Clearer skin in 8 weeks</div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-vid"><div class="t-type-tag" style="background:#2D5A3A;">Metabolic</div><div class="t-vid-play">▶</div></div>
+          <div class="t-card-body">
+            <div class="t-name">Meera, 31</div>
+            <div class="t-quote">"Turns out my PCOS needed insulin support, not another diet."</div>
+            <div class="t-result-tag">✓ 5 kg down in 90 days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">Why Kapiva Her</div>
+      <h2 class="s-h2">Not just another<br>PCOS product.</h2>
+      <div class="ep-list">
+        <div class="ep-step"><div class="ep-num">01</div><div class="ep-body"><div class="ep-title">Matched to your type, not generic</div><div class="ep-desc">Your protocol is selected by your assessment result — not a one-size-fits-all stack of herbs.</div></div></div>
+        <div class="ep-step"><div class="ep-num">02</div><div class="ep-body"><div class="ep-title">Doctor available when you need one</div><div class="ep-desc">A ₹99 consultation with our Ayurvedic doctor whenever you want a second opinion — fully adjusted against your kit if you enroll.</div></div></div>
+        <div class="ep-step"><div class="ep-num">03</div><div class="ep-body"><div class="ep-title">Real progress tracking</div><div class="ep-desc">30/60/90-day check-ins on cycle, skin, weight and energy — not just a kit and goodbye.</div></div></div>
+      </div>
+    </div>
+
+    <div class="section alt">
+      <div class="eyebrow">The root cause</div>
+      <h2 class="s-h2">Different symptoms.<br>One root: <span class="hl">hormonal imbalance</span>.</h2>
+      <p class="s-p" style="margin-bottom:18px;">The acne, the weight gain, the irregular cycles, the anxiety — they trace back to the same disruption. But that disruption shows up differently in different women, which is why the same program doesn't work for everyone.</p>
+      <div class="cause-card">
+        <div class="cause-grid">
+          <div class="cause-tile"><div class="cause-tile-t">Irregular cycles</div><div class="cause-tile-d">Hormonal imbalance disrupting ovulation</div></div>
+          <div class="cause-tile"><div class="cause-tile-t">Acne &amp; hirsutism</div><div class="cause-tile-d">Androgens triggering skin &amp; follicle changes</div></div>
+          <div class="cause-tile"><div class="cause-tile-t">Weight gain</div><div class="cause-tile-d">Insulin resistance trapping fat around the abdomen</div></div>
+          <div class="cause-tile"><div class="cause-tile-t">Mood &amp; anxiety</div><div class="cause-tile-d">Unregulated cortisol amplifying stress</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">9 in 10 women never find out</div>
+      <h2 class="s-h2">Your PCOS has a type.</h2>
+      <p class="s-p" style="margin-bottom:14px;">We classify PCOS into distinct clinical cohorts — the assessment tells you which one is yours, and matches your PCOS Reversal Program to it.</p>
+      <div class="type-card"><div class="tn">Full Spectrum</div><div class="td">Across the reproductive and stress axis — cycles, anxiety, and energy.</div></div>
+      <div class="type-card"><div class="tn">Inflammatory</div><div class="td">Driven by chronic inflammation — skin, hair, and gut symptoms.</div></div>
+      <div class="type-card"><div class="tn">Metabolic</div><div class="td">Anchored in metabolic dysfunction — weight, cycles, and energy.</div></div>
+
+      <div class="protocol-card" style="margin-top:20px;">
+        <div class="proto-header">
+          <div>
+            <div class="proto-label">Every element tied to your type</div>
+            <div class="proto-name">What your Reversal Program includes</div>
+          </div>
+        </div>
+        <div class="proto-items">
+          <div class="proto-item"><div class="proto-icon">🌿</div><div><div class="proto-item-t">Personalised Ayurvedic products</div><div class="proto-item-d">Herbs curated for your type — Shatavari, Ashoka, Methi, and others, dosed precisely for your pattern.</div></div></div>
+          <div class="proto-item"><div class="proto-icon">🥗</div><div><div class="proto-item-t">Diet &amp; lifestyle guide</div><div class="proto-item-d">A practical food and routine plan specific to your hormonal pattern — not generic PCOS advice.</div></div></div>
+          <div class="proto-item"><div class="proto-icon">📊</div><div><div class="proto-item-t">30 / 60 / 90-day progress reviews</div><div class="proto-item-d">Real markers — cycle regularity, skin changes, energy, weight — so you can see it working.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section alt">
+      <div class="eyebrow">How it works</div>
+      <div class="ep-list">
+        <div class="ep-step"><div class="ep-num">01</div><div class="ep-body"><div class="ep-title">Take the free assessment</div><div class="ep-desc">Ten questions, about five minutes — your story, your body, your cycle.</div></div></div>
+        <div class="ep-step"><div class="ep-num">02</div><div class="ep-body"><div class="ep-title">Get matched to your type</div><div class="ep-desc">See your cohort and the PCOS Reversal Program built for it — herbs, diet, and routine.</div></div></div>
+        <div class="ep-step"><div class="ep-num">03</div><div class="ep-body"><div class="ep-title">Start your Reversal Program</div><div class="ep-desc">Enroll and your personalized protocol begins — products, diet plan, and progress tracking, all matched to your type.</div></div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">Who this is for</div>
+      <h2 class="s-h2">Built for wherever<br>you are with <span class="hl">PCOS.</span></h2>
+      <p class="s-p" style="margin-bottom:6px;">Whether you were diagnosed years ago or you're only just noticing the signs, this program meets you where you are — not just women starting from a fresh diagnosis.</p>
+      <div class="who-list">
+        <div class="who-row"><div class="who-check">✓</div><div class="who-text">Irregular, unpredictable, or missing periods</div></div>
+        <div class="who-row"><div class="who-check">✓</div><div class="who-text">Acne, excess hair growth, or thinning hair that won't budge</div></div>
+        <div class="who-row"><div class="who-check">✓</div><div class="who-text">Weight that's stayed put no matter what you've tried</div></div>
+        <div class="who-row"><div class="who-check">✓</div><div class="who-text">Trying to conceive and want to improve your chances naturally</div></div>
+        <div class="who-row"><div class="who-check">✓</div><div class="who-text">Diagnosed with PCOS/PMOS — or you suspect it but haven't been tested yet</div></div>
+      </div>
+      <div class="who-note"><b>Not sure this is you?</b> The assessment will tell you — and flag if a doctor consultation is a better first step than a self-serve plan.</div>
+    </div>
+
+    <div class="stats-section">
+      <div class="eyebrow">Why trust Kapiva Her</div>
+      <h2 class="stats-h">Backed by research.<br>Proven by <span class="hl">results.</span></h2>
+      <div class="stats-grid">
+        <div class="stat-tile"><div class="stat-num">82%</div><div class="stat-lbl">Success rate improving hormonal balance</div></div>
+        <div class="stat-tile"><div class="stat-num">13,000+</div><div class="stat-lbl">Transformation stories documented</div></div>
+        <div class="stat-tile"><div class="stat-num">100+</div><div class="stat-lbl">Research papers backing formulations</div></div>
+        <div class="stat-tile"><div class="stat-num">SAFE</div><div class="stat-lbl">Free from heavy metals &amp; toxins</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">Meet the doctor behind your consultation</div>
+      <div class="doctor-card">
+        <div class="doctor-card-bar">
+          <div class="dcb-title">AYURVEDIC EXPERT</div>
+          <div class="dcb-live"><div class="live-dot"></div>Available for consultations</div>
+        </div>
+        <div class="doctor-card-body">
+          <div class="doc-row">
+            <div class="doc-av">KB</div>
+            <div>
+              <div class="doc-name">Dr. Kruti Bhavsar</div>
+              <div class="doc-cert">Ayurvedic Gynaecologist <em>(placeholder — pending real credentials)</em></div>
+            </div>
+          </div>
+          <div class="doc-desc">Reviews every protocol type and is available on a ₹99 consultation whenever you'd like a second opinion — before or after you enroll.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section alt">
+      <div class="eyebrow">Questions we hear most</div>
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleLandFaq(this)">
+          <div class="faq-q"><span>What is the PCOS Reversal Program?</span><span class="faq-tog">+</span></div>
+          <div class="faq-a">It's the personalized protocol matched to your PCOS type after the assessment — Ayurvedic formula, diet plan, and routine, plus progress tracking over 100 days.</div>
+        </div>
+        <div class="faq-item" onclick="toggleLandFaq(this)">
+          <div class="faq-q"><span>Is this a medical diagnosis?</span><span class="faq-tog">+</span></div>
+          <div class="faq-a">No — it's a starting point based on your answers, not a lab-confirmed diagnosis. If your pattern looks more complex, we'll recommend a ₹99 doctor consultation before you enroll.</div>
+        </div>
+        <div class="faq-item" onclick="toggleLandFaq(this)">
+          <div class="faq-q"><span>Is a doctor involved at all?</span><span class="faq-tog">+</span></div>
+          <div class="faq-a">Yes — a ₹99 consultation with our Ayurvedic doctor is available before or after you enroll, and the fee is fully adjusted against your kit if you enroll within 7 days.</div>
+        </div>
+        <div class="faq-item" onclick="toggleLandFaq(this)">
+          <div class="faq-q"><span>What if the quiz doesn't match my situation?</span><span class="faq-tog">+</span></div>
+          <div class="faq-a">You can always book a ₹99 consultation with our doctor instead of relying on the assessment alone — there's no obligation to enroll.</div>
+        </div>
+        <div class="faq-item" onclick="toggleLandFaq(this)">
+          <div class="faq-q"><span>What results can I expect?</span><span class="faq-tog">+</span></div>
+          <div class="faq-a">This varies by person and by how closely you follow the plan — Ayurvedic protocols work gradually, which is why we track progress at 30, 60, and 90 days rather than promise a fixed timeline.</div>
+        </div>
+        <div class="faq-item" onclick="toggleLandFaq(this)">
+          <div class="faq-q"><span>What if I can't follow the plan strictly?</span><span class="faq-tog">+</span></div>
+          <div class="faq-a">Partial consistency still helps — your progress check-ins and doctor consultation are there to adjust the plan around your life, not to judge how closely you've followed it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-cta">
+      <h2 class="s-h2">Find the root cause.<br>Not just the <span class="hl">symptoms.</span></h2>
+      <button class="hero-cta" style="background:var(--green-dark);" onclick="startQuiz()">Find your PCOS type →</button>
+    </div>
+  `;
+  phoneScroll(0,"instant");
+}
+
+function toggleLandFaq(el){
+  const wasOpen = el.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(f=>f.classList.remove("open"));
+  if(!wasOpen) el.classList.add("open");
+}
+
+function startQuiz(){ ST.screen="details"; ST.page=0; render(); }
+
+/* ─── ASSESSMENT (single page, free navigation) ─── */
+const CHAP_TRANSITIONS = [
+  "Let's start with your story.",
+  "Now let's understand your body.",
+  "A few questions about your cycle.",
+  "Any lab signals you already have."
+];
+
+function chapterOf(i){ return QS[i].chapter; }
+function qsInChapter(c){ return QS.map((q,i)=>({q,i})).filter(x=>x.q.chapter===c); }
+function answeredCount(){ return Object.keys(ST.ans).filter(k=>(ST.ans[k]||[]).length>0).length; }
+function chapterDone(c){ return qsInChapter(c).every(x => (ST.ans[x.i]||[]).length>0); }
+
+function optsHTMLFor(qi){
+  const q = QS[qi]; const sel = ST.ans[qi] || [];
+  const markClass = q.type === "multi" ? "opt-mark square" : "opt-mark";
+  return q.opts.map((o,i)=>`
+    <button class="opt${sel.includes(i)?' sel':''}" onclick="pick(${qi},${i})" aria-pressed="${sel.includes(i)}">
+      <div class="${markClass}"></div>
+      <div class="opt-text">${o.text}</div>
+    </button>`).join("");
+}
+
+function renderQuiz(){
+  progEl.classList.remove("show");
+  topMeta.textContent = "Your assessment";
+
+  const navHTML = SECTIONS.map((name,c)=>`
+    <button class="chap-tab" id="tab-${c}" onclick="jumpChapter(${c})">
+      <span class="cdot"></span>${SECTIONS_SHORT[c]}
+    </button>`).join("");
+
+  const blocks = SECTIONS.map((name,c)=>{
+    const roman = ["i.","ii.","iii.","iv."][c];
+    const qs = qsInChapter(c).map(({q,i})=>`
+      <div class="q-card" id="q-${i}">
+        <div class="q-meta"><div class="q-num">Q.${String(i+1).padStart(2,'0')}</div><div class="q-type">${q.type==="multi"?"Multi-select":"Single answer"}</div></div>
+        <div class="q-text">${q.text}</div>
+        <div class="q-hint">${q.hint}</div>
+        <div class="opts" id="opts-${i}">${optsHTMLFor(i)}</div>
+        <div class="q-flag">Pick an answer to continue.</div>
+      </div>`).join("");
+    return `
+      <div class="chap-block" id="chap-${c}">
+        <div class="sec-intro"><div class="num">${roman}</div><div class="lbl">Chapter ${c+1} — ${name}</div><div class="line"></div></div>
+        <div style="font-style:italic;color:var(--text-mid);font-size:13px;margin-bottom:16px;">${CHAP_TRANSITIONS[c]}</div>
+        ${qs}
+      </div>`;
+  }).join("");
+
+  app.innerHTML = `
+    <div class="chap-nav">${navHTML}</div>
+    <div class="as-head">
+      <div class="as-count" id="as-count"></div>
+      <div class="as-bar"><div class="as-bar-fill" id="as-fill" style="width:0%"></div></div>
+    </div>
+    ${blocks}
+    <div class="as-submit-wrap">
+      <button class="btn-primary" onclick="submitAssessment()">See my result →</button>
+      <div class="as-note">Answer every question to unlock your result. You can change any answer before you submit.</div>
+    </div>`;
+
+  syncAssessment();
+  phoneScroll(0,"instant");
+}
+
+function syncAssessment(){
+  const n = answeredCount(), total = QS.length;
+  const cEl = document.getElementById("as-count");
+  if(cEl) cEl.textContent = `${n} of ${total} answered`;
+  const f = document.getElementById("as-fill");
+  if(f) f.style.width = Math.round(n/total*100) + "%";
+  SECTIONS.forEach((_,c)=>{
+    const t = document.getElementById("tab-"+c);
+    if(t) t.classList.toggle("done", chapterDone(c));
+  });
+}
+
+function jumpChapter(c){
+  SECTIONS.forEach((_,i)=>{
+    const t = document.getElementById("tab-"+i);
+    if(t) t.classList.toggle("active", i===c);
+  });
+  const el = document.getElementById("chap-"+c);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  setTimeout(()=>{ const t=document.getElementById("tab-"+c); if(t) t.classList.remove("active"); }, 1400);
+}
+
+function pick(qi, i){
+  const q = QS[qi];
+  if(q.type === "multi"){
+    let sel = [...(ST.ans[qi] || [])];
+    const opt = q.opts[i];
+    if(opt.exclusive){
+      sel = sel.includes(i) ? [] : [i];
+    } else {
+      sel = sel.filter(x => !q.opts[x].exclusive);
+      const idx = sel.indexOf(i);
+      if(idx > -1) sel.splice(idx,1); else sel.push(i);
+    }
+    ST.ans[qi] = sel;
+  } else {
+    ST.ans[qi] = [i];
+  }
+  const box = document.getElementById("opts-"+qi);
+  if(box) box.innerHTML = optsHTMLFor(qi);
+  const card = document.getElementById("q-"+qi);
+  if(card && (ST.ans[qi]||[]).length) card.classList.remove("unanswered");
+  syncAssessment();
+}
+
+/* Score is computed once, at submit — not incrementally */
+function computeScore(){
+  ST.sc = {K:0,P:0,V:0,B:0,INF:0};
+  QS.forEach((q,qi)=> (ST.ans[qi]||[]).forEach(i => add(q.opts[i].sc)) );
+}
+
+function submitAssessment(){
+  const missing = QS.map((q,i)=>i).filter(i => (ST.ans[i]||[]).length===0);
+  QS.forEach((q,i)=>{
+    const card = document.getElementById("q-"+i);
+    if(card) card.classList.toggle("unanswered", missing.includes(i));
+  });
+  if(missing.length){
+    const first = document.getElementById("q-"+missing[0]);
+    if(first) first.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  computeScore();
+  ST.screen = "loading";
+  render();
+}
+
+/* ─── DETAILS CAPTURE (mandatory before result unlocks) ─── */
+function renderDetails(){
+  progEl.classList.remove("show");
+  topMeta.textContent = "Before we begin";
+  app.innerHTML = `
+    <div class="rise rise-1 intro-eyebrow">First step</div>
+    <h1 class="rise rise-2 intro-h1" style="font-size:clamp(28px,7vw,36px);">Let's start with<br>your <span class="hl">details.</span></h1>
+    <p class="rise rise-3 intro-sub" style="margin-bottom:24px;">We save your assessment against these details, so you can come back to your result any time.</p>
+
+    <div class="rise rise-4 form-field" id="f-name">
+      <label class="form-label">Full name</label>
+      <input class="form-input" id="in-name" type="text" placeholder="Your name" />
+      <div class="form-err-msg">Enter your name.</div>
+    </div>
+    <div class="rise rise-4 form-field" id="f-phone">
+      <label class="form-label">Phone number</label>
+      <input class="form-input" id="in-phone" type="tel" placeholder="10-digit mobile number" maxlength="10" />
+      <div class="form-err-msg">Enter a valid 10-digit mobile number.</div>
+    </div>
+    <div class="rise rise-4 form-field" id="f-email">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="in-email" type="email" placeholder="you@example.com" />
+      <div class="form-err-msg">Enter a valid email address.</div>
+    </div>
+
+    <button class="rise rise-5 btn-primary" onclick="submitDetails()">Start my assessment →</button>
+    <p class="rise rise-5" style="font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:12px;text-align:center;">By continuing you agree to be contacted by Kapiva Her about your assessment and program.</p>
+  `;
+  phoneScroll(0,"instant");
+}
+
+function submitDetails(){
+  const name  = document.getElementById("in-name").value.trim();
+  const phone = document.getElementById("in-phone").value.trim();
+  const email = document.getElementById("in-email").value.trim();
+
+  const phoneOk = /^[6-9]\d{9}$/.test(phone);
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  document.getElementById("f-name").classList.toggle("has-err", name.length === 0);
+  document.getElementById("in-name").classList.toggle("err", name.length === 0);
+  document.getElementById("f-phone").classList.toggle("has-err", !phoneOk);
+  document.getElementById("in-phone").classList.toggle("err", !phoneOk);
+  document.getElementById("f-email").classList.toggle("has-err", !emailOk);
+  document.getElementById("in-email").classList.toggle("err", !emailOk);
+
+  if(name.length === 0 || !phoneOk || !emailOk) return;
+
+  ST.details = { name, phone, email };
+  ST.screen = "quiz";
+  render();
+}
+
+/* ─── LOADING / EVALUATING SEQUENCE ─── */
+function renderLoading(){
+  progEl.classList.remove("show");
+  topMeta.textContent = "Evaluating";
+  const steps = ["Analyzing your answers","Mapping your hormonal pattern","Matching your PCOS cohort","Preparing your protocol"];
+  app.innerHTML = `
+    <div class="load-wrap">
+      <div class="load-eyebrow">Just a moment</div>
+      ${steps.map((s,i)=>`<div class="load-step" id="ls-${i}"><div class="load-mark"></div><div>${s}</div></div>`).join("")}
+    </div>`;
+  phoneScroll(0,"instant");
+  let i = 0;
+  const tick = () => {
+    if(i>0) document.getElementById(`ls-${i-1}`).className = "load-step done";
+    document.getElementById(`ls-${i-1}`) && (document.getElementById(`ls-${i-1}`).querySelector(".load-mark").innerHTML = "✓");
+    if(i < steps.length){
+      document.getElementById(`ls-${i}`).className = "load-step active";
+      i++;
+      setTimeout(tick, 950);
+    } else {
+      setTimeout(()=>{ ST.screen="result"; render(); }, 500);
+    }
+  };
+  setTimeout(tick, 250);
+}
+
+/* ─── RESULT ─── */
+function renderResult(){
+  progMks.innerHTML = buildMarks(QS.length);
+  progLbl.textContent = "Complete";
+  topMeta.textContent = "Your Result";
+
+  const c = classify();
+
+  const pairsHTML = c.pairs.map(p=>`
+    <div class="pair-row">
+      <div class="pair-symptom"><div class="dot"></div><div>${p.symptom}</div></div>
+      <div class="pair-arrow-wrap">↓</div>
+      <div class="pair-solution">
+        <div class="mark"></div>
+        <div>
+          <div class="n">${p.n}</div>
+          <div class="b">${p.b}</div>
+        </div>
+      </div>
+    </div>`).join("");
+
+  const protocolHTML = `
+    <div class="protocol-card">
+      <div class="proto-header">
+        <div>
+          <div class="proto-label">Your PCOS Reversal Program <em>(placeholder — pending real SKU mapping)</em></div>
+          <div class="proto-name">${c.kit.name}</div>
+        </div>
+        <div class="proto-price-block">
+          <div class="proto-price">${c.kit.price}</div>
+          <div class="proto-dur">${c.kit.duration}</div>
+        </div>
+      </div>
+    </div>`;
+
+  const expertHTML = `
+    <div class="section" style="padding:20px 0 8px;">
+      <div class="eyebrow">Still in doubt?</div>
+      <h2 class="s-h2" style="font-size:19px;margin-bottom:6px;">Talk to our doctor to make sure your kit is right for you.</h2>
+      <p class="s-p" style="margin-bottom:14px;">A 15-minute consultation with an Ayurvedic gynaecologist to reconfirm your type before you enroll.</p>
+      <div class="doc-chip" style="margin-top:0;">
+        <div class="doc-chip-av">KB</div>
+        <div>
+          <div class="doc-chip-name">Dr. Kruti Bhavsar</div>
+          <div class="doc-chip-cert">Ayurvedic Gynaecologist &middot; 15-min consultation</div>
+        </div>
+      </div>
+      <div style="background:var(--cream);border:1px solid var(--border-card);border-radius:12px;padding:12px 14px;margin-top:12px;">
+        <div style="font-weight:700;font-size:14px;color:var(--green-dark);">&#8377;99 &mdash; fully adjusted against your kit</div>
+        <div style="font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:3px;">Enroll within 7 days of your consultation and the full &#8377;99 comes off your kit price.</div>
+      </div>
+      <button class="btn-primary" style="margin-top:12px;" onclick="alert('Paid consultation booking — flow TBD')">Book consultation &mdash; &#8377;99 &rarr;</button>
+    </div>`;
+
+  app.innerHTML = `
+    <div class="res-hero">
+      <div class="res-eyebrow">${ST.details.name ? ST.details.name.split(" ")[0] + "'s PCOS type" : "Your PCOS type"}</div>
+      <div class="res-name">${c.name} <span class="it">${c.nameIt}</span></div>
+      <div class="res-tagline">${c.tagline}</div>
+      <div class="res-desc-hero">${c.short}</div>
+    </div>
+    <div class="res-body">
+      ${protocolHTML}
+      <div class="eyebrow" style="margin-top:18px;">What your kit handles</div>
+      <div class="pair-list">${pairsHTML}</div>
+      <button class="btn-primary" style="margin-top:20px;" onclick="alert('Enroll — flow TBD')">Enroll now — ${c.kit.name} · ${c.kit.price}</button>
+      ${expertHTML}
+      <button class="btn-restart" onclick="restart()">Retake assessment</button>
+    </div>
+  `;
+  phoneScroll(0,"smooth");
+}
+
+function restart(){
+  ST.screen="landing"; ST.page=0; ST.ans={}; ST.details={name:"",phone:"",email:""};
+  Object.keys(ST.sc).forEach(k=>ST.sc[k]=0);
+  phoneScroll(0,"instant");
+  render();
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   REVIEW NAVIGATOR — screen switcher + annotation panel
+═════════════════════════════════════════════════════════════════════ */
+function phoneScroll(top, behavior){
+  const ph = document.getElementById("rv-phone");
+  if(ph) ph.scrollTo({top:top||0, behavior:behavior||"instant"});
+}
+
+const DEMO_ANS = {0:[0],1:[1],2:[1],3:[3],4:[2],5:[0],6:[4],7:[4],8:[3],9:[1]};
+function seedDetails(){ ST.details = {name:"Ananya", phone:"9876543210", email:"ananya@example.com"}; }
+function seedAnswers(){ ST.ans = JSON.parse(JSON.stringify(DEMO_ANS)); computeScore(); }
+
+function renderStub(icon, title, body, rows){
+  document.getElementById("app").innerHTML = `
+    <div class="rv-stub">
+      <div class="rv-stub-ic">${icon}</div>
+      <h4>${title}</h4>
+      <p>${body}</p>
+      <div class="rv-stub-card"><div>${rows}</div></div>
+    </div>`;
+  document.getElementById("prog").classList.remove("show");
+}
+
+const RV = [
+  {
+    id:"landing", label:"1 · Landing", flow:"Landing",
+    show(){ ST.screen="landing"; render(); },
+  },
+  {
+    id:"details", label:"2 · Lead capture", flow:"Lead capture",
+    show(){ ST.screen="details"; render(); },
+  },
+  {
+    id:"quiz", label:"3 · Assessment", flow:"Assessment",
+    show(){ seedDetails(); ST.ans={}; ST.screen="quiz"; render(); },
+  },
+  {
+    id:"loading", label:"4 · Evaluating", flow:"Evaluating",
+    show(){ seedDetails(); seedAnswers(); ST.screen="loading"; render(); },
+  },
+  {
+    id:"result", label:"5 · Result", flow:"Result",
+    show(){ seedDetails(); seedAnswers(); ST.screen="result"; render(); },
+  },
+  {
+    id:"consult", label:"6 · Consultation", flow:"Consultation", branch:true,
+    show(){ seedDetails(); seedAnswers(); ST.screen="result"; render();
+            setTimeout(()=>{ const ph=document.getElementById("rv-phone"); if(ph) ph.scrollTo({top:ph.scrollHeight*0.72, behavior:"smooth"}); }, 260); },
+  },
+  {
+    id:"checkout", label:"7 · Checkout", flow:"Checkout", branch:true,
+    show(){ renderStub("&#8594;", "Handoff to kapiva.in",
+      "Checkout happens on the existing kapiva.in cart with the cohort-matched kit already added, so the user lands on a cart that reflects her result rather than a generic product page. Not built in this prototype.",
+      "<b>What the handoff carries</b><br>· Cohort-matched variant ID, pre-added to cart<br>· Lead identity, so the order attributes to this funnel<br>· ₹99 credit, where a consultation preceded it<br><br><b>Not designed here</b> — reuses existing Kapiva checkout and payment infrastructure."); },
+  },
+  {
+    id:"exit", label:"8 · Exit recovery", flow:"Exit", branch:true,
+    show(){ renderStub("&#8635;", "HCT calling &amp; CRM journey",
+      "Anyone who leaves after seeing a result is a warm, fully-identified lead with a known cohort. Recovery runs off-screen through calling and CRM. Not built in this prototype.",
+      "<b>HCT</b><br>· Calls referencing the user's own cohort and symptoms<br>· Target call latency after drop-off, to be defined<br><br><b>CRM</b><br>· Nurture sequence across WhatsApp, SMS and email<br>· Every message links back to her saved result"); },
+  }
+];
+
+let rvCur = 0;
+
+function rvGo(i){
+  rvCur = i;
+  const sc = RV[i];
+  sc.show();
+  document.querySelectorAll("#rv-nav button").forEach((b,bi)=>b.classList.toggle("active", bi===i));
+  rvFlow();
+  if(sc.id !== "consult") phoneScroll(0, "instant");
+}
+
+function rvFlow(){
+  document.getElementById("rv-flow").innerHTML = RV.map((s,i)=>{
+    const cls = "st" + (s.branch?" br":"") + (i===rvCur?" cur":"");
+    return `<span class="${cls}">${s.flow}</span>` + (i<RV.length-1 ? '<span class="ar">&#8594;</span>' : '');
+  }).join("");
+}
+
+function rvInit(){
+  document.getElementById("rv-nav").innerHTML = RV.map((s,i)=>
+    `<button class="${s.branch?'br':''}" onclick="rvGo(${i})">${s.label}</button>`).join("");
+  rvGo(0);
+}
+rvInit();
+
+</script>
+</body>
+</html>
